@@ -12,7 +12,7 @@ export const PORTFOLIO: PortfolioData = {
     initials: 'DP',
     role: 'Desarrollo de software · Soporte técnico',
     tagline:
-      'Construyo interfaces claras y funcionales, y resuelvo los problemas técnicos que aparecen en el camino.',
+      'Combino el desarrollo, la tecnología y la resolución de problemas para crear soluciones funcionales y mejorar la forma en que las personas interactúan con ella.',
     description:
       'Desarrollador de software y técnico de soporte en Panamá Oeste. Me enfoco en crear soluciones simples, funcionales y fáciles de mantener.',
     location: 'Panamá Oeste, Panamá',
@@ -24,7 +24,8 @@ export const PORTFOLIO: PortfolioData = {
       { label: 'Correo', url: 'mailto:juanpimentel1916@gmail.com', kind: 'email' },
     ],
     focus: ['Entender', 'Construir', 'Resolver'],
-    manifesto: 'Entender el problema, proponer una solución y construirla con criterio.',
+    manifesto:
+      'Analizar cada situación, comprender qué necesita y encontrar la mejor manera de convertir una idea o un problema en una solución funcional.',
   },
   about: {
     eyebrow: '01 — Sobre mí',
@@ -96,7 +97,7 @@ export const PORTFOLIO: PortfolioData = {
       category: 'Aplicación web y móvil · Geolocalización',
       year: '2026',
       description:
-        'Panel administrativo para registrar y monitorear la entrada y salida del personal técnico que trabaja en campo, usando la ubicación de su teléfono.',
+        'AisControl es una aplicación web y móvil para supervisar la asistencia del personal técnico que trabaja en campo. Desde el teléfono, cada técnico registra su entrada y salida, y el sistema guarda la ubicación de ese registro. El panel administrativo permite consultar la información, revisar los registros en el mapa y administrar los usuarios y sus roles. Su propósito es centralizar el control de asistencia y dar visibilidad sobre el trabajo realizado fuera de la oficina, sin depender de reportes manuales.',
       problem:
         'El personal técnico pasa el día fuera de la oficina y no existía una forma centralizada de comprobar horarios y ubicación. AisControl reúne esos registros en un solo panel para consultarlos y tomar decisiones.',
       role: 'Desarrollé la aplicación completa: interfaz web y móvil, autenticación, gestión de usuarios y la base de datos en Firebase.',
@@ -170,7 +171,7 @@ export const PORTFOLIO: PortfolioData = {
       location: 'Panamá',
       roles: ['Soporte técnico'],
       summary:
-        'Soporte técnico y mantenimiento de la infraestructura de la empresa, con atención a usuarios y apoyo en la administración de la red.',
+        'Gestión y soporte de la infraestructura tecnológica de la empresa, incluyendo mantenimiento de equipos, diagnóstico y resolución de incidencias, configuración de redes y administración de servicios. Atención y asistencia técnica a usuarios, gestión de dispositivos de red y seguimiento de problemas de conectividad, impresión y comunicación entre sistemas, procurando mantener los servicios tecnológicos funcionando correctamente.',
       achievements: [
         'Atención de incidencias de hardware y software para los usuarios de la empresa.',
         'Configuración y mantenimiento de la red y la conectividad.',
