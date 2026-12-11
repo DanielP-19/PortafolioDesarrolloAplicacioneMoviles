@@ -1,0 +1,164 @@
+:host {
+  display: block;
+}
+
+.education {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.education-head {
+  margin-bottom: 2.5rem;
+}
+
+.education-head .section-title {
+  max-width: 18ch;
+  margin-top: 1.3rem;
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.education-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.education-card {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.28fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.education-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card);
+  transform: translate(-2px, -2px);
+}
+
+.education-year {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.education-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.education-content h3 {
+  max-width: 22ch;
+  margin-top: 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.education-school {
+  margin-top: 0.55rem;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.education-description {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.certifications {
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+}
+
+.certifications .eyebrow {
+  font-size: 0.58rem;
+}
+
+.certifications h3 {
+  margin-top: 0.6rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.certifications ul {
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.certifications li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.certifications li:last-child {
+  border-bottom: 0;
+}
+
+.certification-name {
+  display: block;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.certification-meta {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.certifications .text-link {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 600px) {
+  .education {
+    padding: 3.5rem 0;
+  }
+
+  .education-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .education-year {
+    font-size: 3rem;
+  }
+}

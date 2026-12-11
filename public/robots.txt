@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daniel-pimentel-portafolio.web.app/sitemap.xml

@@ -1,0 +1,117 @@
+<section id="contacto" class="contact container" aria-labelledby="contact-title">
+  <div class="contact-intro">
+    <p class="eyebrow">06 — Contacto</p>
+    <h2 id="contact-title" class="section-title">¿Tienes una idea? <em>Hablemos</em>.</h2>
+    <p class="section-lead">
+      Estoy disponible para oportunidades junior, prácticas y proyectos freelance.
+      Cuéntame qué necesitas y te respondo con una propuesta clara.
+    </p>
+
+    <a class="contact-email" [href]="'mailto:' + profile().email">
+      {{ profile().email }} <span aria-hidden="true">↗</span>
+    </a>
+
+    <nav class="contact-socials" aria-label="Redes sociales y contacto">
+      @for (social of profile().socials; track social.label) {
+        <a
+          [href]="social.url"
+          [attr.target]="social.kind === 'email' ? null : '_blank'"
+          [attr.rel]="social.kind === 'email' ? null : 'noopener noreferrer'"
+        >
+          {{ social.label }} <span aria-hidden="true">↗</span>
+        </a>
+      }
+    </nav>
+
+    <dl class="contact-facts">
+      <div>
+        <dt>Ubicación</dt>
+        <dd>{{ profile().location }}</dd>
+      </div>
+      <div>
+        <dt>Disponibilidad</dt>
+        <dd>{{ profile().availability }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="name">Nombre</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        autocomplete="name"
+        placeholder="Tu nombre"
+        [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+      />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <p class="field-error">Escribe tu nombre (mínimo 2 caracteres).</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Correo</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="tu@correo.com"
+        [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+      />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p class="field-error">Ingresa un correo válido.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="message">Mensaje</label>
+      <textarea
+        id="message"
+        formControlName="message"
+        rows="5"
+        placeholder="Cuéntame sobre tu proyecto o la oportunidad…"
+        [attr.aria-invalid]="form.controls.message.touched && form.controls.message.invalid"
+      ></textarea>
+      @if (form.controls.message.touched && form.controls.message.invalid) {
+        <p class="field-error">Cuéntame un poco más (mínimo 10 caracteres).</p>
+      }
+    </div>
+
+    <button class="button button--accent contact-submit" type="submit" [disabled]="state() === 'sending'">
+      {{ state() === 'sending' ? 'Enviando…' : 'Enviar mensaje' }}
+      <span aria-hidden="true">→</span>
+    </button>
+
+    @if (state() === 'success') {
+      <p class="form-notice form-notice--ok" role="status">
+        Mensaje enviado. Gracias por escribirme; te respondo a la brevedad.
+      </p>
+    }
+
+    @if (state() === 'mailto') {
+      <p class="form-notice form-notice--ok" role="status">
+        Abrimos tu aplicación de correo con el mensaje listo. Si no se abrió,
+        escríbeme directo a
+        <a [href]="'mailto:' + profile().email">{{ profile().email }}</a>.
+      </p>
+    }
+
+    @if (state() === 'error') {
+      <p class="form-notice form-notice--error" role="alert">
+        No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directo a
+        <a [href]="'mailto:' + profile().email">{{ profile().email }}</a>.
+      </p>
+    }
+
+    <p class="form-privacy">
+      @if (isFirebaseReady) {
+        Tus datos se guardan únicamente para responderte y no se comparten con terceros.
+      } @else {
+        El botón abre tu aplicación de correo con el mensaje listo para enviar.
+      }
+    </p>
+  </form>
+</section>

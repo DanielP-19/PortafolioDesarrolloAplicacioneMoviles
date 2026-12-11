@@ -1,0 +1,41 @@
+<section id="stack" class="skills container" aria-labelledby="skills-title">
+  <div class="skills-head">
+    <p class="eyebrow">02 — Stack y habilidades</p>
+    <h2 id="skills-title" class="section-title">Herramientas para <em>construir</em> en la web.</h2>
+    <p class="section-lead">
+      Tecnologías que uso en proyectos reales y sigo practicando. Prefiero pocas
+      herramientas bien dominadas antes que una lista infinita.
+    </p>
+  </div>
+
+  <div class="skills-grid">
+    @for (group of skillGroups(); track group.title; let groupIndex = $index) {
+      <article class="skill-group">
+        <header class="skill-group-head">
+          <span class="skill-index" aria-hidden="true">0{{ groupIndex + 1 }}</span>
+          <h3>{{ group.title }}</h3>
+          <p>{{ group.description }}</p>
+        </header>
+
+        <ul class="skill-list">
+          @for (skill of group.items; track skill.name) {
+            <li>
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level" [attr.aria-label]="'Nivel ' + skill.level">
+                <span class="level-dots" aria-hidden="true">
+                  @for (dot of dots; track dot) {
+                    <span
+                      class="level-dot"
+                      [class.is-filled]="dot <= levels[skill.level]"
+                    ></span>
+                  }
+                </span>
+                <span class="level-text">{{ skill.level }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

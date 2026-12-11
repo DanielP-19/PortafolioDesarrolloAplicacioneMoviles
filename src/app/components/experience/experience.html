@@ -1,0 +1,43 @@
+<section id="experiencia" class="experience container" aria-labelledby="experience-title">
+  <header class="experience-head">
+    <div>
+      <p class="eyebrow">04 — Trayectoria</p>
+      <h2 id="experience-title" class="section-title">Experiencia <em>profesional</em>.</h2>
+    </div>
+    <p class="section-lead">
+      Un recorrido entre planificación, operación de carga y verificación de
+      mercancía. Experiencia que me enseñó a coordinar personas, tiempos y detalles.
+    </p>
+  </header>
+
+  <div class="timeline">
+    @for (item of experience(); track item.company) {
+      <article class="timeline-item">
+        <div class="timeline-marker" aria-hidden="true"></div>
+
+        <div class="timeline-meta">
+          <span class="timeline-period">{{ item.period }}</span>
+          <span class="timeline-location">{{ item.location }}</span>
+        </div>
+
+        <div class="timeline-content">
+          <h3>{{ item.company }}</h3>
+
+          <ul class="role-list" aria-label="Puestos desempeñados">
+            @for (role of item.roles; track role) {
+              <li>{{ role }}</li>
+            }
+          </ul>
+
+          <p class="timeline-summary">{{ item.summary }}</p>
+
+          <ul class="achievement-list">
+            @for (achievement of item.achievements; track achievement) {
+              <li>{{ achievement }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+  </div>
+</section>

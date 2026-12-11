@@ -1,0 +1,20 @@
+@if (testimonials().length) {
+  <section id="testimonios" class="testimonials container" aria-labelledby="testimonials-title">
+    <header class="testimonials-head">
+      <p class="eyebrow">Voces</p>
+      <h2 id="testimonials-title" class="section-title">Lo que dicen de <em>mi trabajo</em>.</h2>
+    </header>
+
+    <div class="testimonial-grid">
+      @for (testimonial of testimonials(); track testimonial.name) {
+        <figure class="testimonial">
+          <blockquote>“{{ testimonial.quote }}”</blockquote>
+          <figcaption>
+            <span>{{ testimonial.name }}</span>
+            <span>{{ testimonial.role }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+}

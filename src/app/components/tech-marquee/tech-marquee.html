@@ -1,0 +1,10 @@
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    @for (item of repeatedItems(); track $index) {
+      <span class="marquee-item">{{ item }}</span>
+      <span class="marquee-sep">✦</span>
+    }
+  </div>
+</div>
+
+<p class="sr-only">Tecnologías: {{ items().join(', ') }}.</p>

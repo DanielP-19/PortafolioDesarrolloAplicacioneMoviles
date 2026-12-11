@@ -1,0 +1,72 @@
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="hero-main">
+    <p class="eyebrow hero-kicker">Portafolio 2026 · {{ profile().location }}</p>
+
+    <h1 id="hero-title" class="hero-title">
+      <span class="hero-name">{{ profile().firstName }}</span>
+      <span class="hero-name hero-name--accent">{{ profile().lastName }}<span class="hero-dot">.</span></span>
+    </h1>
+
+    <p class="hero-role">{{ profile().role }}</p>
+    <p class="hero-tagline">{{ profile().tagline }}</p>
+
+    <div class="hero-actions">
+      <a class="button button--primary" href="#proyectos">
+        Ver proyectos <span class="button__icon" aria-hidden="true">↘</span>
+      </a>
+      @if (profile().resumeUrl) {
+        <a
+          class="button button--ghost"
+          [href]="profile().resumeUrl"
+          download
+        >
+          Descargar CV <span class="button__icon" aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+
+    <nav class="hero-socials" aria-label="Redes sociales y contacto">
+      @for (social of profile().socials; track social.label) {
+        <a
+          [href]="social.url"
+          [attr.target]="social.kind === 'email' ? null : '_blank'"
+          [attr.rel]="social.kind === 'email' ? null : 'noopener noreferrer'"
+        >
+          {{ social.label }} <span aria-hidden="true">↗</span>
+        </a>
+      }
+    </nav>
+  </div>
+
+  <aside class="hero-card" aria-label="Resumen profesional">
+    <div class="hero-card-top">
+      <span class="hero-status" aria-hidden="true"></span>
+      <span>{{ profile().availability }}</span>
+    </div>
+
+    <div class="hero-portrait">
+      @if (profile().photoUrl) {
+        <img class="hero-photo" [src]="profile().photoUrl" [alt]="'Retrato de ' + profile().name" />
+      } @else {
+        <span class="hero-initials" aria-hidden="true">{{ profile().initials }}</span>
+      }
+      <span class="hero-stamp" aria-hidden="true">DISPONIBLE<br />PARA<br />PROYECTOS</span>
+    </div>
+
+    <div class="hero-card-bottom">
+      <p class="hero-card-label">ENFOQUE ACTUAL</p>
+      <div class="hero-rotator" aria-hidden="true">
+        @for (word of profile().focus; track word; let index = $index) {
+          <span [style.animation-delay.ms]="index * 3000">{{ word }}</span>
+        }
+      </div>
+      <p class="hero-manifesto">{{ profile().manifesto }}</p>
+    </div>
+  </aside>
+
+  <div class="hero-foot" aria-hidden="true">
+    <span>Desplazate para explorar</span>
+    <span class="hero-foot-line"></span>
+    <span>01 — 06</span>
+  </div>
+</section>

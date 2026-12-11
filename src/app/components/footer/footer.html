@@ -1,0 +1,48 @@
+<footer class="footer">
+  <div class="footer-top container">
+    <div class="footer-brand">
+      <p class="footer-eyebrow">¿Construimos algo?</p>
+      <a class="footer-email" [href]="'mailto:' + profile().email">
+        {{ profile().email }} <span aria-hidden="true">↗</span>
+      </a>
+      <p class="footer-note">{{ profile().availability }}.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Navegación del pie de página">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#stack">Stack</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="footer-socials">
+      @for (social of profile().socials; track social.label) {
+        <a
+          [href]="social.url"
+          [attr.target]="social.kind === 'email' ? null : '_blank'"
+          [attr.rel]="social.kind === 'email' ? null : 'noopener noreferrer'"
+        >
+          {{ social.label }} <span aria-hidden="true">↗</span>
+        </a>
+      }
+      @if (profile().resumeUrl) {
+        <a [href]="profile().resumeUrl" download>Descargar CV <span aria-hidden="true">↓</span></a>
+      }
+    </div>
+  </div>
+
+  <div class="footer-bottom container">
+    <p>
+      © {{ currentYear }} {{ profile().name }}. Diseñado y construido con Angular.
+    </p>
+    <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+@if (showBackToTop()) {
+  <a class="back-to-top" href="#inicio" aria-label="Volver al inicio" title="Volver al inicio">
+    <span aria-hidden="true">↑</span>
+  </a>
+}

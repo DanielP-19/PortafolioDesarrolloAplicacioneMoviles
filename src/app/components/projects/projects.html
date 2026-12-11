@@ -1,0 +1,142 @@
+<section id="proyectos" class="projects container" aria-labelledby="projects-title">
+  <header class="projects-head">
+    <div class="projects-heading">
+      <p class="eyebrow">03 — Proyectos seleccionados</p>
+      <h2 id="projects-title" class="section-title">Trabajo reciente, <em>problemas reales</em>.</h2>
+    </div>
+    <p class="section-lead">
+      Una selección de proyectos donde participé de principio a fin: entender el
+      problema, ordenar la información y construir una solución que se pueda usar.
+    </p>
+  </header>
+
+  @if (remoteError()) {
+    <p class="remote-error" role="alert">{{ remoteError() }}</p>
+  }
+
+  <div class="project-list">
+    @for (project of projects(); track project.id; let index = $index) {
+      <article class="project" [class.project--reverse]="index % 2 === 1">
+        <div class="project-media">
+          <span class="project-number" aria-hidden="true">0{{ index + 1 }}</span>
+
+          @if (project.gallery?.length) {
+            <div class="project-gallery">
+              @for (shot of project.gallery ?? []; track shot.image) {
+                <figure class="project-shot" [class.project-shot--phone]="shot.phone">
+                  <a
+                    class="project-shot-link"
+                    [href]="shot.image"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="'Abrir captura: ' + shot.caption"
+                  >
+                    <img
+                      [src]="shot.image"
+                      [alt]="shot.alt"
+                      [attr.width]="shot.width ?? null"
+                      [attr.height]="shot.height ?? null"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <figcaption>{{ shot.caption }}</figcaption>
+                </figure>
+              }
+            </div>
+          } @else if (project.image) {
+            <figure class="project-shot project-shot--single">
+              <img
+                [src]="project.image"
+                [alt]="project.imageAlt ?? project.title"
+                [attr.width]="project.imageWidth ?? null"
+                [attr.height]="project.imageHeight ?? null"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          } @else {
+            <div class="project-fallback" aria-hidden="true">
+              {{ project.title.slice(0, 2).toUpperCase() }}
+            </div>
+          }
+        </div>
+
+        <div class="project-body">
+          <div class="project-meta">
+            <span>{{ project.category }}</span>
+            <span>{{ project.year }}</span>
+          </div>
+
+          <h3>{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+
+          <dl class="project-details">
+            <div>
+              <dt>Problema</dt>
+              <dd>{{ project.problem }}</dd>
+            </div>
+            <div>
+              <dt>Mi rol</dt>
+              <dd>{{ project.role }}</dd>
+            </div>
+          </dl>
+
+          <div class="project-lower">
+            <section class="project-block">
+              <h4>Funcionalidades</h4>
+              <ul class="feature-list">
+                @for (feature of project.features; track feature; let featureIndex = $index) {
+                  <li>
+                    <span aria-hidden="true">{{ featureIndex + 1 }}</span>{{ feature }}
+                  </li>
+                }
+              </ul>
+            </section>
+
+            <section class="project-block">
+              <h4>Stack</h4>
+              <ul class="tech-list">
+                @for (tech of project.technologies; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+            </section>
+          </div>
+
+          @if (project.result) {
+            <p class="project-result">
+              <span>Resultado</span>{{ project.result }}
+            </p>
+          }
+
+          <footer class="project-actions">
+            @if (project.demoUrl) {
+              <a
+                class="button button--accent"
+                [href]="project.demoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver demo <span aria-hidden="true">↗</span>
+              </a>
+            }
+            @if (project.githubUrl) {
+              <a
+                class="button button--ghost"
+                [href]="project.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Código <span aria-hidden="true">↗</span>
+              </a>
+            }
+            @if (!project.demoUrl && !project.githubUrl) {
+              <span class="project-pending">Demo y repositorio disponibles a pedido.</span>
+            }
+          </footer>
+        </div>
+      </article>
+    }
+  </div>
+</section>
